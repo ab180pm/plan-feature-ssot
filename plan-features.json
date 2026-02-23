@@ -1,0 +1,139 @@
+{
+  "$schema": "./plan-features.schema.json",
+  "version": "1.0.0",
+  "updated_at": "2026-02-23",
+  "plans": {
+    "free_trial": {
+      "display_name": "Free Trial",
+      "tier": 0,
+      "description": "Time-limited trial with full access for evaluation"
+    },
+    "basic": {
+      "display_name": "Basic",
+      "tier": 1,
+      "description": "Deep linking, redirection, and touchpoint analytics"
+    },
+    "core": {
+      "display_name": "Core",
+      "tier": 2,
+      "inherits": "basic",
+      "description": "Basic + simple attribution, limited integrations, and limited app events"
+    },
+    "growth": {
+      "display_name": "Growth",
+      "tier": 3,
+      "inherits": "core",
+      "description": "All features available with full capacity"
+    },
+    "enterprise": {
+      "display_name": "Enterprise",
+      "tier": 4,
+      "inherits": "growth",
+      "description": "Growth + backend-only managed features"
+    }
+  },
+  "feature_categories": {
+    "deeplinking": {
+      "display_name": "Deep Linking & Redirection",
+      "features": {
+        "deeplinking": {
+          "display_name": "Deep Linking",
+          "description": "Route users to specific in-app content via deep links",
+          "plans": {
+            "free_trial": { "access": "full" },
+            "basic": { "access": "full" },
+            "core": { "access": "full" },
+            "growth": { "access": "full" },
+            "enterprise": { "access": "full" }
+          }
+        },
+        "redirection": {
+          "display_name": "Redirection",
+          "description": "Redirect users to the appropriate app store or fallback URL",
+          "plans": {
+            "free_trial": { "access": "full" },
+            "basic": { "access": "full" },
+            "core": { "access": "full" },
+            "growth": { "access": "full" },
+            "enterprise": { "access": "full" }
+          }
+        }
+      }
+    },
+    "analytics": {
+      "display_name": "Analytics",
+      "features": {
+        "touchpoint_analytics": {
+          "display_name": "Touchpoint Volume Analytics",
+          "description": "Analytics based on ad touchpoint (click/impression) volume",
+          "plans": {
+            "free_trial": { "access": "full" },
+            "basic": { "access": "full" },
+            "core": { "access": "full" },
+            "growth": { "access": "full" },
+            "enterprise": { "access": "full" }
+          }
+        },
+        "app_event_tracking": {
+          "display_name": "In-App Event Tracking",
+          "description": "Track and analyze user events within the app",
+          "plans": {
+            "free_trial": { "access": "full" },
+            "basic": { "access": "none" },
+            "core": { "access": "limited", "limit_description": "Limited volume of app events" },
+            "growth": { "access": "full" },
+            "enterprise": { "access": "full" }
+          }
+        }
+      }
+    },
+    "attribution": {
+      "display_name": "Attribution",
+      "features": {
+        "attribution": {
+          "display_name": "Attribution",
+          "description": "Attribute app installs and events to marketing channels",
+          "plans": {
+            "free_trial": { "access": "full" },
+            "basic": { "access": "none" },
+            "core": { "access": "limited", "limit_description": "Simple attribution only" },
+            "growth": { "access": "full" },
+            "enterprise": { "access": "full" }
+          }
+        }
+      }
+    },
+    "integrations": {
+      "display_name": "Integrations",
+      "features": {
+        "channel_integrations": {
+          "display_name": "Channel Integrations",
+          "description": "Integrate with ad networks and marketing channels",
+          "plans": {
+            "free_trial": { "access": "full" },
+            "basic": { "access": "none" },
+            "core": { "access": "limited", "limit_description": "Limited set of channels" },
+            "growth": { "access": "full" },
+            "enterprise": { "access": "full" }
+          }
+        }
+      }
+    },
+    "enterprise_services": {
+      "display_name": "Enterprise Services",
+      "features": {
+        "backend_managed_services": {
+          "display_name": "Backend Managed Services",
+          "description": "Extra backend-only features served and managed by the Airbridge team",
+          "plans": {
+            "free_trial": { "access": "none" },
+            "basic": { "access": "none" },
+            "core": { "access": "none" },
+            "growth": { "access": "none" },
+            "enterprise": { "access": "full" }
+          }
+        }
+      }
+    }
+  }
+}
